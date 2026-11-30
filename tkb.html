@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mellow Life - Thời khóa biểu</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>♡ Mellow Life</h2>
+            <p>YOUR LITTLE LIFE MANAGER</p>
+        </div>
+
+        <nav class="menu">
+            <a href="../index.html">⌂ &nbsp; Tổng quan</a>
+            <a href="./tkb.html" class="active">▦ &nbsp; Thời khóa biểu</a>
+            <a href="./tc.html">₫ &nbsp; Tài chính</a>
+            <a href="./mt.html">☆ &nbsp; Đếm ngược & mục tiêu</a>
+        </nav>
+
+        <div class="quote">
+            🌷 Small steps every day.<br>
+            Chăm chút từng chút một,
+            cuộc sống sẽ dịu dàng hơn.
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+            <div>
+                <div class="eyebrow">A LITTLE SPACE FOR YOUR LIFE ✿</div>
+                <h1>Lịch trình của mình</h1>
+                <p class="date" id="today"></p>
+            </div>
+
+            <div class="header-actions">
+                <button onclick="toggleTheme()">☾ / ☀</button>
+                <button class="flower">🌼</button>
+            </div>
+        </header>
+
+        <!-- LỊCH TUẦN -->
+        <section class="panel calendar-panel">
+
+            <div class="calendar-heading">
+                <h3>Thời khóa biểu của mình 🗓️</h3>
+
+                <div class="week-control">
+                    <button class="btn" onclick="changeWeek(-1)">←</button>
+                    <span id="weekLabel"></span>
+                    <button class="btn" onclick="changeWeek(1)">→</button>
+                </div>
+            </div>
+
+            <div class="calendar-tools">
+                <button class="btn btn-mint" onclick="goToday()">Hôm nay</button>
+
+                <select id="viewMode">
+                    <option value="week">Tuần</option>
+                    <option value="day">Ngày</option>
+                </select>
+
+                <input type="date" id="selectedDate">
+
+                <small>Kéo thẻ lịch sang ngày khác để đổi lịch.</small>
+            </div>
+
+            <div class="week-grid" id="weekGrid">
+                <!-- JavaScript tạo lịch tại đây -->
+            </div>
+
+        </section>
+
+        <!-- THÊM LỊCH VÀ GIỜ NGHỈ -->
+        <section class="schedule-columns">
+
+            <div class="panel">
+                <h3>🖍️ Thêm lịch thủ công</h3>
+
+                <form id="eventForm">
+
+                    <input type="text" id="eventName"
+                    placeholder="Tên hoạt động" required>
+
+                    <input type="date" id="eventDate" required>
+
+                    <input type="time" id="eventStart"
+                    value="08:00" required>
+
+                    <input type="time" id="eventEnd"
+                    value="09:00" required>
+
+                    <select id="eventCategory">
+                        <option value="Học tập">Học tập</option>
+                        <option value="Công việc">Công việc</option>
+                        <option value="Cá nhân">Cá nhân</option>
+                        <option value="Giải trí">Giải trí</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+
+                    <select id="eventColor">
+                        <option value="pink">Pink</option>
+                        <option value="mint">Mint</option>
+                        <option value="blue">Blue</option>
+                        <option value="yellow">Yellow</option>
+                    </select>
+
+                    <button class="btn btn-pink" type="submit">
+                        + Thêm vào thời khóa biểu
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>🌙 Giờ nghỉ & thời gian không thể xếp lịch</h3>
+
+                <div class="rest-form">
+
+                    <label>
+                        Bắt đầu ngủ
+                        <input type="time" id="sleepStart" value="23:00">
+                    </label>
+
+                    <label>
+                        Thức dậy
+                        <input type="time" id="sleepEnd" value="07:00">
+                    </label>
+
+                    <label>
+                        Nghỉ trưa từ
+                        <input type="time" id="restStart" value="12:00">
+                    </label>
+
+                    <label>
+                        Đến
+                        <input type="time" id="restEnd" value="13:00">
+                    </label>
+
+                </div>
+
+                <button class="btn btn-mint" onclick="saveRest()">
+                    Lưu giờ nghỉ
+                </button>
+
+                <p class="hint">
+                    Ứng dụng sẽ không tự xếp công việc vào giờ ngủ
+                    và giờ nghỉ trưa.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- CÔNG VIỆC CHƯA XẾP -->
+        <section class="panel task-panel">
+
+            <h3>🪄 Danh sách việc cần xếp lịch</h3>
+
+            <form id="taskForm">
+
+                <input type="text" id="taskName"
+                placeholder="Tên công việc" required>
+
+                <input type="date" id="taskDate" required>
+
+                <input type="number" id="taskDuration"
+                placeholder="Số phút" min="15" step="15" value="60" required>
+
+                <input type="time" id="taskDeadline" value="22:00">
+
+                <select id="taskCategory">
+                    <option value="Học tập">Học tập</option>
+                    <option value="Công việc">Công việc</option>
+                    <option value="Cá nhân">Cá nhân</option>
+                    <option value="Khác">Khác</option>
+                </select>
+
+                <select id="taskPriority">
+                    <option value="high">Ưu tiên cao</option>
+                    <option value="medium">Ưu tiên vừa</option>
+                    <option value="low">Ưu tiên thấp</option>
+                </select>
+
+                <button class="btn btn-blue" type="submit">
+                    + Thêm công việc
+                </button>
+
+                <button class="btn btn-mint" type="button"
+                onclick="autoSchedule()">
+                    ✨ Tự động phân bổ
+                </button>
+
+            </form>
+
+            <div id="taskList" class="task-list">
+                Chưa có công việc chờ xếp lịch ✨
+            </div>
+
+        </section>
+
+        <!-- DANH SÁCH LỊCH -->
+        <section class="panel">
+            <h3>📋 Lịch trình đã tạo</h3>
+            <div id="eventList" class="event-list">
+                Chưa có lịch trình.
+            </div>
+        </section>
+
+    </main>
+</div>
+</body>
+<script src="../java/script.js"></script>
+</html>

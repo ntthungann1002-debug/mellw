@@ -1,0 +1,1420 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Bảng màu pastel lấy theo mẫu em gửi */
+    --pink: #F5C5D8;
+    --pink-dark: #B96F91;
+    --pink-light: #FFF1F6;
+    --mint: #CDE6D5;
+    --blue: #BFD8F5;
+    --purple: #DCC9EA;
+    --yellow: #F8E6A9;
+    --peach: #F6C4B1;
+    --text: #51465b;
+    --muted: #99899c;
+    --white: #ffffff;
+    --border: #eadde8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(120deg,#fff9fb,#f3fbf8,#f4f8ff);
+    color: var(--text);
+    min-height: 100vh;
+}
+/* ===== GIAO DIỆN TỐI ===== */
+body.dark {
+    background: #20242a;
+    color: #f5edf2;
+}
+
+body.dark .sidebar,
+body.dark .panel,
+body.dark .stat,
+body.dark .header {
+    background: #30343d;
+    color: #f5edf2;
+}
+
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark p,
+body.dark small,
+body.dark a {
+    color: #f5edf2;
+}
+
+body.dark .panel-content,
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background: #3b404a;
+    color: #ffffff;
+    border-color: #626875;
+}
+
+body.dark .btn {
+    background: #557e70;
+    color: white;
+}
+
+/* BỐ CỤC */
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background:
+        linear-gradient(
+            rgba(255, 239, 246, 0.3),
+            rgba(255, 173, 206, 0.43)),
+        url("../pic/1.png") center center / cover no-repeat;
+    border-right: 1px solid #dba8bd;
+    padding: 35px 19px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 10;
+}
+
+/* LOGO */
+.logo {
+    padding: 5px 13px 35px;
+}
+
+.logo h2 {
+    color: #520020;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.logo p {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #ffffff;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #402323;
+    padding: 14px 15px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 900;
+    transition: .25s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #ffffff;
+    color: #c5005f;
+    box-shadow: 0 3px 12px rgba(90, 20, 55, 0.16);
+    text-shadow: none;
+    transform: translateX(3px);
+}
+
+/* QUOTE */
+.quote {
+    margin-top: auto;
+    padding: 18px;
+    background: #b9e2ce;
+    border: 1px solid #6eaa91;
+    border-radius: 19px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #174b39;
+    font-weight: 900;
+}
+/* NỘI DUNG CHÍNH */
+.main {
+    width: calc(100% - 260px);
+    margin-left: 260px;
+    padding: 40px 46px;
+    max-width: 1800px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 27px;
+}
+
+.eyebrow {
+    color: var(--pink-dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.header h1 {
+    font-size: 29px;
+    margin: 4px 0;
+}
+
+.date {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.header-actions button {
+    border: none;
+    background: #f8eff4;
+    padding: 12px 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.flower {
+    background: #ffe3ed !important;
+}
+
+/* THỐNG KÊ */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    margin-bottom: 19px;
+}
+
+.stat {
+    padding: 23px;
+    border-radius: 24px;
+    min-height: 130px;
+    border: 1px solid var(--border);
+}
+
+.stat:nth-child(1) { background: var(--pink); }
+.stat:nth-child(2) { background: var(--mint); }
+.stat:nth-child(3) { background: var(--blue); }
+.stat:nth-child(4) { background: var(--yellow); }
+
+.stat p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.stat h2 {
+    font-size: 28px;
+    margin: 7px 0 2px;
+}
+
+.stat small {
+    color: var(--muted);
+}
+
+/* CÁC KHUNG */
+.grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.panel {
+    background: rgba(255,255,255,.9);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 8px 30px rgba(180,130,155,.05);
+}
+
+.panel h3 {
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.panel-content {
+    min-height: 95px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.panel-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 17px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #f8eff4;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.btn:hover {
+    opacity: .8;
+}
+
+.btn-mint {
+    background: #bcebdc;
+}
+
+.chart {
+    min-height: 200px;
+    position: relative;
+}
+
+.chart-label {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.chart-empty {
+    height: 145px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #b3a1b2;
+    font-size: 14px;
+}
+
+/* TRANG TRÍ */
+.decor {
+    position: fixed;
+    right: 20px;
+    bottom: 10px;
+    opacity: .12;
+    font-size: 75px;
+    pointer-events: none;
+}
+
+/* MOBILE */
+@media(max-width:1000px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main {
+        margin-left: 210px;
+        width: calc(100% - 210px);
+        padding: 30px 22px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .logo {
+        padding: 5px 10px 12px;
+    }
+
+    .logo h2 {
+        font-size: 21px;
+    }
+
+    .menu {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 7px;
+        padding-bottom: 5px;
+    }
+
+    .menu a {
+        white-space: nowrap;
+        padding: 10px 13px;
+        font-size: 13px;
+    }
+
+    .quote {
+        display: none;
+    }
+
+    .main {
+        margin: 0;
+        width: 100%;
+        padding: 22px 15px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 15px;
+        min-height: 115px;
+    }
+
+    .stat h2 {
+        font-size: 23px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+}
+
+/* ===== THỜI KHÓA BIỂU ===== */
+
+.calendar-panel {
+    margin-bottom: 15px;
+}
+
+.calendar-heading,
+.week-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.calendar-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 15px 0;
+}
+
+.calendar-tools select,
+.calendar-tools input,
+form input,
+form select,
+.rest-form input {
+    padding: 10px;
+    border: 1px solid #f0dce7;
+    border-radius: 11px;
+    background: white;
+    color: #51465b;
+    font-family: inherit;
+    min-width: 0;
+}
+
+.week-grid {
+    display: grid;
+    grid-template-columns: repeat(7,minmax(0,1fr));
+    gap: 7px;
+}
+
+.day-column {
+    background: #fff9fc;
+    border: 1px solid #f1dfeb;
+    border-radius: 14px;
+    min-height: 170px;
+    padding: 10px;
+}
+
+.day-column.today {
+    background: #fff0f5;
+    border-color: #e9a9c2;
+}
+
+.day-title {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: #a18da1;
+}
+
+.day-title strong {
+    display: block;
+    font-size: 19px;
+    color: #51465b;
+}
+
+.day-events {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.calendar-event {
+    padding: 8px;
+    border-radius: 9px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    cursor: grab;
+}
+
+.calendar-event.pink { background: #ffe1eb; }
+.calendar-event.mint { background: #dff6ee; }
+.calendar-event.blue { background: #e5f0ff; }
+.calendar-event.yellow { background: #fff2cf; }
+
+.schedule-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.schedule-columns .panel,
+.task-panel {
+    min-width: 0;
+}
+
+#eventForm,
+#taskForm {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
+}
+
+#eventForm button,
+#taskForm button {
+    width: fit-content;
+}
+
+.btn-pink { background: #f5b8ce; }
+.btn-blue { background: #b9dcff; }
+
+.rest-form {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.rest-form label {
+    font-size: 12px;
+    color: #a18da1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hint {
+    color: #a18da1;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.task-panel {
+    margin-bottom: 15px;
+}
+
+.task-list,
+.event-list {
+    margin-top: 15px;
+    color: #a18da1;
+    font-size: 13px;
+}
+
+.task-item,
+.event-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #f1e2ea;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    background: #fffafd;
+}
+
+.delete-btn {
+    border: none;
+    background: #ffe5ed;
+    padding: 7px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    color: #b95f80;
+}
+
+.priority-high { color: #d66b87; }
+.priority-medium { color: #bd9b4e; }
+.priority-low { color: #6eaa99; }
+
+@media(max-width:1000px) {
+    .week-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+    .schedule-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:650px) {
+    .week-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .calendar-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #eventForm,
+    #taskForm {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rest-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .calendar-tools small {
+        width: 100%;
+    }
+}
+
+
+/* ===== TRANG TÀI CHÍNH ===== */
+
+.finance-stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.finance-card {
+    padding: 23px;
+    border-radius: 23px;
+    border: 1px solid #f1e2ea;
+}
+
+.finance-card p {
+    color: #8f8293;
+    font-size: 14px;
+}
+
+.finance-card h2 {
+    font-size: 27px;
+    margin: 12px 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.finance-card small {
+    color: #a18da1;
+}
+
+.balance { background: #ffe8f0; }
+.income { background: #e1f6ed; }
+.expense { background: #fff2dc; }
+
+.finance-form-panel,
+.finance-history,
+.finance-summary {
+    margin-bottom: 18px;
+}
+
+.finance-form-panel h3 {
+    margin-bottom: 20px;
+}
+
+.finance-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+}
+
+.finance-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    color: #8f8293;
+    font-weight: 700;
+}
+
+.finance-form-grid input,
+.finance-form-grid select,
+.finance-filter select,
+.finance-filter input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #f0dce7;
+    border-radius: 12px;
+    font-family: inherit;
+    background: #fffafd;
+    color: #51465b;
+    outline: none;
+}
+
+.finance-form-grid input:focus,
+.finance-form-grid select:focus {
+    border-color: #d991ae;
+}
+
+.finance-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 17px;
+    flex-wrap: wrap;
+}
+
+.finance-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.finance-filter {
+    display: flex;
+    gap: 8px;
+}
+
+.finance-table-wrap {
+    overflow-x: auto;
+}
+
+.finance-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.finance-table th {
+    text-align: left;
+    color: #a18da1;
+    padding: 13px;
+    background: #fff6fa;
+}
+
+.finance-table td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #f3e8ee;
+}
+
+.money-income {
+    color: #4b9c7c;
+    font-weight: 800;
+}
+
+.money-expense {
+    color: #d47792;
+    font-weight: 800;
+}
+
+.finance-type {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.type-income { background: #e0f6eb; color: #478c70; }
+.type-expense { background: #ffe6ed; color: #bd6885; }
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.action-buttons button {
+    border: none;
+    padding: 7px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.edit-finance {
+    background: #e3f1ff;
+    color: #6087af;
+}
+
+.delete-finance {
+    background: #ffe5ec;
+    color: #bd6885;
+}
+
+.finance-empty {
+    text-align: center;
+    color: #a18da1;
+    padding: 28px 10px;
+    font-size: 13px;
+}
+
+.summary-line {
+    display: grid;
+    grid-template-columns: 100px 1fr 45px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 17px;
+    font-size: 13px;
+}
+
+.summary-track {
+    height: 13px;
+    background: #f6edf2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.summary-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+.income-fill { background: #9cdec0; }
+.expense-fill { background: #e9a4bb; }
+
+@media(max-width:850px) {
+    .finance-form-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .finance-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media(max-width:650px) {
+    .finance-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .finance-card:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .finance-card {
+        padding: 17px;
+    }
+
+    .finance-card h2 {
+        font-size: 22px;
+    }
+
+    .finance-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .finance-filter {
+        width: 100%;
+    }
+
+    .finance-filter > * {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .summary-line {
+        grid-template-columns: 75px 1fr 35px;
+        gap: 7px;
+    }
+}
+
+
+/* ===== TRANG ĐẾM NGƯỢC & MỤC TIÊU ===== */
+
+.goal-date {
+    background: #fff8ed;
+    color: #6b2335;
+    padding: 12px 18px;
+    border-radius: 18px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.sub-heading {
+    color: #806b70;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.goal-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.goal-stat {
+    background: #fff8ed;
+    border: 1px solid #f3d2c4;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(107, 35, 53, .05);
+}
+
+.goal-stat > span {
+    font-size: 30px;
+}
+
+.goal-stat p {
+    color: #92777e;
+    font-size: 13px;
+    margin: 0 0 5px;
+}
+
+.goal-stat h2 {
+    color: #6b2335;
+    font-size: 25px;
+    margin: 0;
+}
+
+.goal-panel {
+    background: #fffaf5;
+    border: 1px solid #f3d2c4;
+    border-radius: 23px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(107, 35, 53, .04);
+}
+
+.goal-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.goal-section-title h2 {
+    color: #6b2335;
+    font-size: 21px;
+    margin: 5px 0 0;
+}
+
+.flower-decor {
+    font-size: 30px;
+}
+
+.goal-form {
+    background: #fff1f2;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.goal-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.goal-form label {
+    display: block;
+    color: #6b2335;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.goal-form input,
+.goal-form select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #e8c5ce;
+    border-radius: 11px;
+    background: #fffdfb;
+    color: #563b43;
+    font: inherit;
+    outline: none;
+}
+
+.goal-form input:focus,
+.goal-form select:focus {
+    border-color: #9cdebd;
+    box-shadow: 0 0 0 3px rgba(156, 222, 189, .2);
+}
+
+.goal-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 17px;
+    flex-wrap: wrap;
+}
+
+.goal-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 18px;
+    background: #6b2335;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.goal-btn:hover {
+    background: #8d3b52;
+    transform: translateY(-1px);
+}
+
+.goal-btn.secondary {
+    background: #dcefe5;
+    color: #38634e;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.countdown-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid #f1d7dc;
+    border-radius: 18px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.countdown-card::after {
+    content: "✿";
+    position: absolute;
+    right: 12px;
+    bottom: 0;
+    font-size: 65px;
+    color: rgba(243, 210, 196, .35);
+    pointer-events: none;
+}
+
+.countdown-icon {
+    font-size: 28px;
+}
+
+.countdown-card h3 {
+    color: #6b2335;
+    font-size: 17px;
+    margin: 10px 0 5px;
+}
+
+.countdown-card p {
+    color: #917b80;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.countdown-number {
+    color: #9d203d;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.countdown-number small {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.countdown-actions,
+.personal-goal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 13px;
+    position: relative;
+    z-index: 1;
+}
+
+.goal-action {
+    border: none;
+    border-radius: 9px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    background: #e4f3eb;
+    color: #38634e;
+}
+
+.goal-action.delete {
+    background: #fbe3e7;
+    color: #a33d55;
+}
+
+.personal-goal-list {
+    display: grid;
+    gap: 14px;
+}
+
+.personal-goal-card {
+    background: white;
+    border: 1px solid #e5eee7;
+    border-radius: 17px;
+    padding: 19px;
+}
+
+.personal-goal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.personal-goal-card h3 {
+    color: #6b2335;
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.personal-goal-card p {
+    color: #8b777d;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.goal-percent {
+    color: #47785e;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.goal-progress-track {
+    width: 100%;
+    height: 11px;
+    background: #f6e5e9;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.goal-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f3b8cb, #9cdebd);
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+.goal-empty {
+    text-align: center;
+    color: #a18a90;
+    padding: 25px 10px;
+    background: #fff;
+    border: 1px dashed #e9cbd3;
+    border-radius: 15px;
+    font-size: 14px;
+}
+
+.goal-footer {
+    text-align: center;
+    color: #a1848c;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.goal-footer span {
+    color: #c77c96;
+    margin: 0 5px;
+}
+
+@media (max-width: 800px) {
+    .goal-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .countdown-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-panel {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 500px) {
+    .goal-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-section-title h2 {
+        font-size: 18px;
+    }
+
+    .goal-stat {
+        padding: 15px;
+    }
+
+    .goal-date {
+        display: none;
+    }
+
+    .personal-goal-top {
+        flex-direction: column;
+    }
+}
+
+/* =====================================================
+   MELLOW LIFE - ĐỒNG BỘ TONE PASTEL SÁNG / TỐI
+   Sáng: hồng, xanh dương, mint, tím, vàng, cam đào
+   Tối: giữ nguyên sắc màu nhưng chuyển sang tông trầm
+===================================================== */
+
+/* Chế độ sáng */
+.calendar-event.pink { background: var(--pink); }
+.calendar-event.mint { background: var(--mint); }
+.calendar-event.blue { background: var(--blue); }
+.calendar-event.yellow { background: var(--yellow); }
+
+.balance { background: var(--pink); }
+.income { background: var(--mint); }
+.expense { background: var(--yellow); }
+
+.btn-pink { background: var(--pink); }
+.btn-blue { background: var(--blue); }
+.btn-mint { background: var(--mint); }
+
+/* Chế độ tối: nền tím than, các màu pastel được làm đậm */
+body.dark {
+    background: linear-gradient(120deg, #24212d, #252d30, #242a36);
+    color: #f8eff6;
+}
+
+body.dark .sidebar,
+body.dark .header,
+body.dark .panel,
+body.dark .goal-panel,
+body.dark .finance-form-panel,
+body.dark .finance-history,
+body.dark .finance-summary {
+    background: #342f3d;
+    color: #f8eff6;
+    border-color: #514657;
+}
+
+body.dark .stat:nth-child(1),
+body.dark .balance,
+body.dark .calendar-event.pink,
+body.dark .btn-pink { background: #75465c; }
+
+body.dark .stat:nth-child(2),
+body.dark .income,
+body.dark .calendar-event.mint,
+body.dark .btn-mint { background: #426653; }
+
+body.dark .stat:nth-child(3),
+body.dark .calendar-event.blue,
+body.dark .btn-blue { background: #405a7b; }
+
+body.dark .stat:nth-child(4),
+body.dark .expense,
+body.dark .calendar-event.yellow { background: #705d35; }
+
+body.dark .finance-card,
+body.dark .goal-stat {
+    color: #fff7fc;
+    border-color: #625268;
+}
+
+body.dark .finance-card.balance { background: #75465c; }
+body.dark .finance-card.income { background: #426653; }
+body.dark .finance-card.expense { background: #705d35; }
+
+body.dark .day-column,
+body.dark .task-item,
+body.dark .event-item,
+body.dark .countdown-card,
+body.dark .personal-goal-card,
+body.dark .goal-empty {
+    background: #3b3544;
+    color: #f8eff6;
+    border-color: #594d60;
+}
+
+body.dark .goal-stat {
+    background: #493744;
+}
+
+body.dark .goal-form,
+body.dark .quote {
+    background: #493744;
+    color: #f8eff6;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea,
+body.dark .finance-form-grid input,
+body.dark .finance-form-grid select,
+body.dark .finance-filter input,
+body.dark .finance-filter select,
+body.dark .goal-form input,
+body.dark .goal-form select {
+    background: #403a49;
+    color: #fff8fc;
+    border-color: #62566b;
+}
+
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark p,
+body.dark small,
+body.dark label,
+body.dark .menu a,
+body.dark .finance-table td,
+body.dark .day-title strong,
+body.dark .countdown-card h3,
+body.dark .personal-goal-card h3 {
+    color: #f8eff6;
+}
+
+body.dark .date,
+body.dark .hint,
+body.dark .sub-heading,
+body.dark .day-title,
+body.dark .finance-card p,
+body.dark .finance-card small,
+body.dark .countdown-card p,
+body.dark .personal-goal-card p {
+    color: #c7b7ca;
+}
+
+body.dark .menu a:hover,
+body.dark .menu a.active {
+    background: #68465f;
+    color: #fff8fc;
+}
+
+body.dark .header-actions button,
+body.dark .btn {
+    background: #514456;
+    color: #fff8fc;
+}
+
+body.dark .finance-table th {
+    background: #443b4b;
+    color: #e9dce9;
+}
+
+body.dark .finance-table td {
+    border-color: #514657;
+}
+
+body.dark .summary-track,
+body.dark .goal-progress-track {
+    background: #514657;
+}
+
+body.dark .goal-date {
+    background: #705d35;
+    color: #fff4d2;
+}
+
+body.dark .goal-btn.secondary {
+    background: #426653;
+    color: #f0fff5;
+}
+
+body.dark .delete-btn,
+body.dark .goal-action.delete {
+    background: #75465c;
+    color: #fff2f7;
+}
+
+body.dark .goal-action {
+    background: #426653;
+    color: #effff5;
+}
+
+
+
+
+/* =========================================
+   MÀU CHỮ RÕ HƠN - KHÔNG ĐỔI MÀU NỀN
+========================================= */
+
+
+/* Chế độ tối: chữ sáng, dễ đọc trên nền tối */
+body.dark { color: #f7edf5; }
+body.dark h1, body.dark h2, body.dark h3,
+body.dark h4, body.dark h5, body.dark h6,
+body.dark .logo h2 { color: #ffe1ef; }
+body.dark .logo p, body.dark .date, body.dark .stat p,
+body.dark .stat small, body.dark .hint, body.dark .sub-heading,
+body.dark .panel-content, body.dark .chart-empty,
+body.dark .finance-card p, body.dark .finance-card small,
+body.dark .day-title, body.dark .task-list, body.dark .event-list,
+body.dark .countdown-card p, body.dark .personal-goal-card p {
+    color: #e4d3e2;
+}
+body.dark .menu a { color: #f3ddeb; }
+body.dark .menu a.active, body.dark .menu a:hover { color: #ffffff; }
+body.dark .quote { color: #e0f5e9; }
+body.dark .finance-table th { color: #e9dce9; }
+body.dark .finance-table td { color: #f5eaf2; }
+body.dark .goal-stat p, body.dark .countdown-card p,
+body.dark .personal-goal-card p { color: #e0cfdd; }
+body.dark input, body.dark select, body.dark textarea { color: #fff5fb; }
+body.dark input::placeholder, body.dark textarea::placeholder { color: #cbb9ca; }
+
+
+/* Chế độ tối: vẫn giữ ảnh nền, phủ lớp tối nhẹ để chữ dễ đọc */
+body.dark .sidebar {
+    background:
+        linear-gradient(rgba(39, 31, 43, 0.42), rgba(39, 31, 43, 0.42)),
+        url("../pic/2.jpg") center center / cover no-repeat;
+}
+body.dark .sidebar .logo h2,
+body.dark .sidebar .logo p,
+body.dark .sidebar .menu a {
+    color: #fff0f7;
+    text-shadow: 0 1px 4px rgba(30, 20, 35, 0.9);
+}
+body.dark .sidebar .menu a.active,
+body.dark .sidebar .menu a:hover {
+    color: #ffffff;
+    text-shadow: none;
+}

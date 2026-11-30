@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mellow Life - Đếm ngược & Mục tiêu</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>♡ Mellow Life</h2>
+            <p>My little planner</p>
+        </div>
+
+        <nav class="menu">
+            <a href="../index.html">⌂ &nbsp; Tổng quan</a>
+            <a href="./tkb.html">▦ &nbsp; Thời khóa biểu</a>
+            <a href="./tc.html">₫ &nbsp; Tài chính</a>
+            <a href="./mt.html"class="active">☆ &nbsp; Đếm ngược & mục tiêu</a>
+        </nav>
+
+        <div class="quote">
+            <p>“Từng bước nhỏ, tạo nên những điều lớn lao.”</p>
+            <span>♡ Believe in yourself</span>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+            <div>
+                <p class="eyebrow">MY DREAMS & PLANS ✿</p>
+                <h1>Đếm ngược & Mục tiêu</h1>
+                <p class="sub-heading">Lưu giữ những ngày đặc biệt và theo đuổi điều em mong muốn.</p>
+            </div>
+            <div class="goal-date" id="goalToday"></div>
+        </header>
+
+        <!-- THỐNG KÊ -->
+        <section class="goal-stats">
+            <div class="goal-stat">
+                <span>🌷</span>
+                <div>
+                    <p>Sự kiện sắp tới</p>
+                    <h2 id="countdownTotal">0</h2>
+                </div>
+            </div>
+
+            <div class="goal-stat">
+                <span>🎯</span>
+                <div>
+                    <p>Mục tiêu đang thực hiện</p>
+                    <h2 id="goalTotal">0</h2>
+                </div>
+            </div>
+
+            <div class="goal-stat">
+                <span>🌟</span>
+                <div>
+                    <p>Mục tiêu đã hoàn thành</p>
+                    <h2 id="goalCompleted">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- ĐẾM NGƯỢC -->
+        <section class="goal-panel">
+            <div class="goal-section-title">
+                <div>
+                    <p class="eyebrow">SPECIAL DAYS</p>
+                    <h2>♡ Những ngày đang chờ đón</h2>
+                </div>
+                <span class="flower-decor">✿</span>
+            </div>
+
+            <form id="countdownForm" class="goal-form">
+                <input type="hidden" id="countdownEditId">
+
+                <div class="goal-form-grid">
+                    <div>
+                        <label for="countdownName">Tên sự kiện</label>
+                        <input id="countdownName" type="text"
+                               placeholder="Ví dụ: Kỳ thi học kỳ..." required>
+                    </div>
+
+                    <div>
+                        <label for="countdownDate">Ngày diễn ra</label>
+                        <input id="countdownDate" type="date" required>
+                    </div>
+
+                    <div>
+                        <label for="countdownIcon">Biểu tượng</label>
+                        <select id="countdownIcon">
+                            <option value="🌷">🌷 Hoa</option>
+                            <option value="🎂">🎂 Sinh nhật</option>
+                            <option value="📚">📚 Ngày thi</option>
+                            <option value="✈️">✈️ Du lịch</option>
+                            <option value="💗">💗 Ngày đặc biệt</option>
+                            <option value="⭐">⭐ Khác</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="countdownNote">Ghi chú</label>
+                        <input id="countdownNote" type="text"
+                               placeholder="Điều em muốn ghi nhớ...">
+                    </div>
+                </div>
+
+                <div class="goal-form-actions">
+                    <button type="submit" class="goal-btn">＋ Lưu sự kiện</button>
+                    <button type="button" id="countdownCancel"
+                            class="goal-btn secondary" hidden>Hủy sửa</button>
+                </div>
+            </form>
+
+            <div id="countdownList" class="countdown-grid"></div>
+        </section>
+
+        <!-- MỤC TIÊU -->
+        <section class="goal-panel">
+            <div class="goal-section-title">
+                <div>
+                    <p class="eyebrow">MY LITTLE DREAMS</p>
+                    <h2>♡ Mục tiêu của em</h2>
+                </div>
+                <span class="flower-decor">🌼</span>
+            </div>
+
+            <form id="personalGoalForm" class="goal-form">
+                <input type="hidden" id="personalGoalEditId">
+
+                <div class="goal-form-grid">
+                    <div>
+                        <label for="personalGoalName">Tên mục tiêu</label>
+                        <input id="personalGoalName" type="text"
+                               placeholder="Ví dụ: Đạt chứng chỉ A2..." required>
+                    </div>
+
+                    <div>
+                        <label for="personalGoalDeadline">Hạn hoàn thành</label>
+                        <input id="personalGoalDeadline" type="date">
+                    </div>
+
+                    <div>
+                        <label for="personalGoalProgress">Tiến độ (%)</label>
+                        <input id="personalGoalProgress" type="number"
+                               min="0" max="100" value="0">
+                    </div>
+
+                    <div>
+                        <label for="personalGoalNote">Ghi chú</label>
+                        <input id="personalGoalNote" type="text"
+                               placeholder="Các bước cần thực hiện...">
+                    </div>
+                </div>
+
+                <div class="goal-form-actions">
+                    <button type="submit" class="goal-btn">＋ Lưu mục tiêu</button>
+                    <button type="button" id="personalGoalCancel"
+                            class="goal-btn secondary" hidden>Hủy sửa</button>
+                </div>
+            </form>
+
+            <div id="personalGoalList" class="personal-goal-list"></div>
+        </section>
+
+        <footer class="goal-footer">
+            <span>✿</span> Mellow Life — Little steps, big dreams <span>✿</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="../java/script.js"></script>
+</body>
+</html>

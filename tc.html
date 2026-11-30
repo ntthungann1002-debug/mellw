@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mellow Life - Tài chính</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>♡ Mellow Life</h2>
+            <p>YOUR LITTLE LIFE MANAGER</p>
+        </div>
+
+        <nav class="menu">
+            <a href="../index.html">⌂ &nbsp; Tổng quan</a>
+            <a href="./tkb.html">▦ &nbsp; Thời khóa biểu</a>
+            <a href="./tc.html" class="active">₫ &nbsp; Tài chính</a>
+            <a href="./mt.html">☆ &nbsp; Đếm ngược & mục tiêu</a>
+        </nav>
+
+        <div class="quote">
+            🌷 Small steps every day.<br>
+            Quản lý tốt hôm nay,
+            an tâm cho ngày mai.
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+            <div>
+                <div class="eyebrow">A LITTLE SPACE FOR YOUR LIFE ✿</div>
+                <h1>Quản lý tài chính 💰</h1>
+                <p class="date" id="today"></p>
+            </div>
+
+            <div class="header-actions">
+                <button onclick="toggleTheme()">☾ / ☀</button>
+                <button class="flower">🌼</button>
+            </div>
+        </header>
+
+        <!-- THỐNG KÊ -->
+        <section class="finance-stats">
+
+            <div class="finance-card balance">
+                <p>💰 Tổng số dư</p>
+                <h2 id="totalBalance">0đ</h2>
+                <small>Số dư hiện tại</small>
+            </div>
+
+            <div class="finance-card income">
+                <p>🌱 Tổng thu nhập</p>
+                <h2 id="totalIncome">0đ</h2>
+                <small>Tiền đã nhận</small>
+            </div>
+
+            <div class="finance-card expense">
+                <p>🌸 Tổng chi tiêu</p>
+                <h2 id="totalExpense">0đ</h2>
+                <small>Tiền đã chi</small>
+            </div>
+
+        </section>
+
+        <!-- FORM GIAO DỊCH -->
+        <section class="panel finance-form-panel">
+
+            <h3 id="formTitle">✿ Thêm giao dịch mới</h3>
+
+            <form id="financeForm">
+
+                <input type="hidden" id="editId">
+
+                <div class="finance-form-grid">
+
+                    <label>
+                        Tên giao dịch
+                        <input type="text" id="financeName"
+                        placeholder="Ví dụ: Tiền ăn sáng..." required>
+                    </label>
+
+                    <label>
+                        Số tiền (VNĐ)
+                        <input type="number" id="financeAmount"
+                        placeholder="Nhập số tiền" min="1" required>
+                    </label>
+
+                    <label>
+                        Loại giao dịch
+                        <select id="financeType">
+                            <option value="income">Thu nhập</option>
+                            <option value="expense">Chi tiêu</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Danh mục
+                        <select id="financeCategory">
+                            <option value="Lương">Lương</option>
+                            <option value="Tiền học">Tiền học</option>
+                            <option value="Ăn uống">Ăn uống</option>
+                            <option value="Mua sắm">Mua sắm</option>
+                            <option value="Di chuyển">Di chuyển</option>
+                            <option value="Giải trí">Giải trí</option>
+                            <option value="Tiết kiệm">Tiết kiệm</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Ngày giao dịch
+                        <input type="date" id="financeDate" required>
+                    </label>
+
+                    <label>
+                        Ghi chú
+                        <input type="text" id="financeNote"
+                        placeholder="Ghi chú thêm...">
+                    </label>
+
+                </div>
+
+                <div class="finance-buttons">
+                    <button type="submit" class="btn btn-pink"
+                    id="saveFinanceBtn">
+                        + Thêm giao dịch
+                    </button>
+
+                    <button type="button" class="btn"
+                    id="cancelEdit" hidden>
+                        Hủy sửa
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- LỌC GIAO DỊCH -->
+        <section class="panel finance-history">
+
+            <div class="finance-heading">
+                <h3>📋 Lịch sử giao dịch</h3>
+
+                <div class="finance-filter">
+                    <select id="filterType">
+                        <option value="all">Tất cả giao dịch</option>
+                        <option value="income">Thu nhập</option>
+                        <option value="expense">Chi tiêu</option>
+                    </select>
+
+                    <input type="month" id="filterMonth">
+                </div>
+            </div>
+
+            <div class="finance-table-wrap">
+                <table class="finance-table">
+                    <thead>
+                        <tr>
+                            <th>Giao dịch</th>
+                            <th>Danh mục</th>
+                            <th>Ngày</th>
+                            <th>Số tiền</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="financeList"></tbody>
+                </table>
+            </div>
+
+            <div id="emptyFinance" class="finance-empty">
+                🌷 Chưa có giao dịch nào. Hãy thêm giao dịch đầu tiên nhé!
+            </div>
+
+        </section>
+
+        <!-- THỐNG KÊ -->
+        <section class="panel finance-summary">
+            <h3>📊 Tổng kết tài chính</h3>
+
+            <div class="summary-line">
+                <span>Thu nhập</span>
+                <div class="summary-track">
+                    <div id="incomeBar" class="summary-fill income-fill"></div>
+                </div>
+                <strong id="incomePercent">0%</strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Chi tiêu</span>
+                <div class="summary-track">
+                    <div id="expenseBar" class="summary-fill expense-fill"></div>
+                </div>
+                <strong id="expensePercent">0%</strong>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../java/script.js"></script>
+</body>
+</html>
