@@ -79,7 +79,7 @@ body.dark .btn {
         linear-gradient(
             rgba(255, 239, 246, 0.3),
             rgba(255, 173, 206, 0.43)),
-        url("../1.png") center center / cover no-repeat;
+        url(".1.png") center center / cover no-repeat;
     border-right: 1px solid #dba8bd;
     padding: 35px 19px;
     display: flex;
